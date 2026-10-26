@@ -1,1 +1,1 @@
-{"dataPin":16,"numLeds":10,"brightness":128,"mode":0,"effectSpeed":50,"solidColor":16711680,"gradStartColor":16711680,"gradEndColor":255,"individualColors":[0,0,0,0,0,0,0,0,0,0],"eqBands":10,"eqLedsPerBand":10}
+{"dataPin":16,"numLeds":10,"brightness":128,"mode":0,"effectSpeed":50,"solidColor":"#FF0000","gradStartColor":"#FF0000","gradEndColor":"#0000FF","individualColors":["#000000","#000000","#000000","#000000","#000000","#000000","#000000","#000000","#000000","#000000"],"eqBands":10,"eqLedsPerBand":10}

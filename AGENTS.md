@@ -21,7 +21,7 @@ equalizer, яркость, анимационный таймер, отложен
 
 ## Функциональные требования
 
-- FR-RGB-1: Конфиг `/config_rgb.json`: `dataPin`, `numLeds`, `brightness`, `mode` (0..4), `effectSpeed`, `solidColor`, `gradStartColor`, `gradEndColor`, `individualColors[]`, `eqBands`, `eqLedsPerBand`.
+- FR-RGB-1: Конфиг `/config_rgb.json`: `dataPin`, `numLeds`, `brightness`, `mode` (0..4), `effectSpeed`, `solidColor`, `gradStartColor`, `gradEndColor`, `individualColors[]`, `eqBands`, `eqLedsPerBand`. Цвета — строки `#RRGGBB` (регистр ввода любой, вывод в верхнем); числа не принимаются, ошибка чтения строки даёт `#FFFFFF`.
 - FR-RGB-2: Лимиты `RGB_MAX_LEDS=100`, `RGB_DEFAULT_LEDS=10`.
 - FR-RGB-3: Режимы: сплошной цвет, радуга, статичный градиент, индивидуальные цвета, эквалайзер.
 - FR-RGB-4: Установка пикселя (`/rgb/setPixel`) и сохранение конфига (`/rgb/save`); чтение `/rgb/info`, `/rgb/ver`.
@@ -45,8 +45,8 @@ equalizer, яркость, анимационный таймер, отложен
 ## Слоистая структура
 
 Из `../../LAYERS.md`: `module_rgb` — WS2812 (NeoPixelBus): эффекты, анимация; сейчас
-`strRgbConfig`, `NeoPixelBusType`; выделить `_types.h`, `_engine.cpp`. Локальный
-stateless-хелпер `hexStringToUint32` — в `common_module.*`, namespace `ns_module_rgb`.
+`strRgbConfig`, `NeoPixelBusType`; выделить `_types.h`, `_engine.cpp`. Разбор/формат цвета —
+общий `ns_core_json` (`core_json/common_module.*`).
 
 ## Ограничения и известные проблемы
 

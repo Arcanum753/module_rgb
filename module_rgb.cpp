@@ -1,9 +1,9 @@
 #include "core_web/FSWebServerLib.h"
 
 #include "core_json/core_json.h"
+#include "core_json/common_module.h"
 
 #include "module_rgb.h"
-#include "common_module.h"
 #include "module_rgb_version.h"
 #include "core_sys/eertos.h"
 
@@ -88,21 +88,13 @@ void CLASS_MODULE_RGB::handleInfo(AsyncWebServerRequest *request) {
     values += "mode|"          + String(_config.mode)                    + "|input\n";
     values += "effectSpeed|"   + String(_config.effectSpeed)             + "|input\n";
 
-    char hex[8];
-    snprintf(hex, sizeof(hex), "#%06X", (unsigned int)(_config.solidColor & 0xFFFFFF));
-    values += "solidColor|"    + String(hex)                              + "|input\n";
-
-    snprintf(hex, sizeof(hex), "#%06X", (unsigned int)(_config.gradStartColor & 0xFFFFFF));
-    values += "gradStartColor|" + String(hex)                             + "|input\n";
-
-    snprintf(hex, sizeof(hex), "#%06X", (unsigned int)(_config.gradEndColor & 0xFFFFFF));
-    values += "gradEndColor|"  + String(hex)                              + "|input\n";
+    values += "solidColor|"    + ns_core_json::colorToHex(_config.solidColor)    + "|input\n";
+    values += "gradStartColor|" + ns_core_json::colorToHex(_config.gradStartColor) + "|input\n";
+    values += "gradEndColor|"  + ns_core_json::colorToHex(_config.gradEndColor)  + "|input\n";
 
     for (uint8_t i = 0; i < _config.numLeds; i++) {
-        char buf[12];
-        snprintf(buf, sizeof(buf), "#%06X", (unsigned int)(_config.individualColors[i] & 0xFFFFFF));
         String id = "ind_" + String(i);
-        values += id + "|" + String(buf) + "|input\n";
+        values += id + "|" + ns_core_json::colorToHex(_config.individualColors[i]) + "|input\n";
     }
 
     values += "eqBands|"       + String(_config.eqBands)                + "|input\n";
@@ -152,15 +144,15 @@ void CLASS_MODULE_RGB::handleSave(AsyncWebServerRequest *request) {
             continue;
         }
         if (request->argName(i) == "solidColor") {
-            _config.solidColor = ns_module_rgb::hexStringToUint32(request->arg(i));
+            _config.solidColor = ns_core_json::colorParseOrWhite(request->arg(i));
             continue;
         }
         if (request->argName(i) == "gradStartColor") {
-            _config.gradStartColor = ns_module_rgb::hexStringToUint32(request->arg(i));
+            _config.gradStartColor = ns_core_json::colorParseOrWhite(request->arg(i));
             continue;
         }
         if (request->argName(i) == "gradEndColor") {
-            _config.gradEndColor = ns_module_rgb::hexStringToUint32(request->arg(i));
+            _config.gradEndColor = ns_core_json::colorParseOrWhite(request->arg(i));
             continue;
         }
         if (request->argName(i) == "eqBands") {
@@ -175,7 +167,7 @@ void CLASS_MODULE_RGB::handleSave(AsyncWebServerRequest *request) {
         if (request->argName(i).startsWith("ind_")) {
             uint8_t idx = (uint8_t)request->argName(i).substring(4).toInt();
             if (idx < RGB_MAX_LEDS && idx < _config.numLeds) {
-                _config.individualColors[idx] = ns_module_rgb::hexStringToUint32(request->arg(i));
+                _config.individualColors[idx] = ns_core_json::colorParseOrWhite(request->arg(i));
             }
             continue;
         }
@@ -201,7 +193,7 @@ void CLASS_MODULE_RGB::handleSetPixel(AsyncWebServerRequest *request) {
     }
 
     uint8_t idx = (uint8_t)constrain(request->getParam("index")->value().toInt(), 0, _config.numLeds - 1);
-    uint32_t color = ns_module_rgb::hexStringToUint32(request->getParam("color")->value());
+    uint32_t color = ns_core_json::colorParseOrWhite(request->getParam("color")->value());
 
     _config.individualColors[idx] = color;
 
@@ -248,20 +240,16 @@ bool CLASS_MODULE_RGB::loadConfigRgb() {
     _config.brightness     = doc["brightness"].as<uint8_t>();
     _config.mode           = doc["mode"].as<uint8_t>();
     _config.effectSpeed    = doc["effectSpeed"].as<uint16_t>();
-    _config.solidColor     = doc["solidColor"].as<uint32_t>();
-    _config.gradStartColor = doc["gradStartColor"].as<uint32_t>();
-    _config.gradEndColor   = doc["gradEndColor"].as<uint32_t>();
+    _config.solidColor     = ns_core_json::colorFromJson(doc["solidColor"], _config.solidColor);
+    _config.gradStartColor = ns_core_json::colorFromJson(doc["gradStartColor"], _config.gradStartColor);
+    _config.gradEndColor   = ns_core_json::colorFromJson(doc["gradEndColor"], _config.gradEndColor);
     _config.eqBands        = doc["eqBands"].as<uint8_t>();
     _config.eqLedsPerBand  = doc["eqLedsPerBand"].as<uint8_t>();
 
     if (doc["individualColors"].is<JsonArray>()) {
         JsonArray arr = doc["individualColors"].as<JsonArray>();
         for (uint8_t i = 0; i < RGB_MAX_LEDS; i++) {
-            if (i < arr.size()) {
-                _config.individualColors[i] = arr[i].as<uint32_t>();
-            } else {
-                _config.individualColors[i] = 0;
-            }
+            _config.individualColors[i] = ns_core_json::colorFromJson(arr[i], _config.individualColors[i]);
         }
     }
 
@@ -280,16 +268,16 @@ bool CLASS_MODULE_RGB::saveConfigRgb() {
     doc["brightness"]     = _config.brightness;
     doc["mode"]           = _config.mode;
     doc["effectSpeed"]    = _config.effectSpeed;
-    doc["solidColor"]     = _config.solidColor;
-    doc["gradStartColor"] = _config.gradStartColor;
-    doc["gradEndColor"]   = _config.gradEndColor;
+    doc["solidColor"]     = ns_core_json::colorToHex(_config.solidColor);
+    doc["gradStartColor"] = ns_core_json::colorToHex(_config.gradStartColor);
+    doc["gradEndColor"]   = ns_core_json::colorToHex(_config.gradEndColor);
     doc["eqBands"]        = _config.eqBands;
     doc["eqLedsPerBand"]  = _config.eqLedsPerBand;
 
     JsonArray arr = doc["individualColors"].to<JsonArray>();
     arr.clear();
     for (uint8_t i = 0; i < _config.numLeds; i++) {
-        arr.add(_config.individualColors[i]);
+        arr.add(ns_core_json::colorToHex(_config.individualColors[i]));
     }
 
     return core_json.jsonFileSaveDoc(CONFIG_FILE_RGB, doc);
