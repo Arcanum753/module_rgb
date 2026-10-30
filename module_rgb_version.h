@@ -1,5 +1,5 @@
 // Auto-generated version file for module: module_rgb
-// Generated: 2026-10-11 01:15
+// Generated: 2026-10-26 08:04
 // Environment: esp32_electronica7_rgb_macros
 
 #ifndef MODULE_RGB_VERSION_H
@@ -10,36 +10,36 @@
 // ============================================================
 
 // Числовая версия (для сравнений)
-#define MODULE_RGB_VERSION 4
+#define MODULE_RGB_VERSION 5
 
 // Строковая версия
-#define MODULE_RGB_VERSION_STR "4"
+#define MODULE_RGB_VERSION_STR "5"
 
 // Хэш последнего обработанного коммита кода (без учёта *_version.h)
-#define MODULE_RGB_COMMIT_HASH "70b7571a56df873eda14c63a04c5d7542a24da45"
+#define MODULE_RGB_COMMIT_HASH "920326341d836e574cf37e51de487803012b3650"
 
 // ============================================================
 // ДАТА ПОСЛЕДНЕГО ИЗМЕНЕНИЯ
 // ============================================================
 
 // Дата в формате yyyy.mm.dd hh.mm (как строка)
-#define MODULE_RGB_COMMIT_DATE_STR "2026.10.10 20:18"
+#define MODULE_RGB_COMMIT_DATE_STR "2026.10.26 07:51"
 
 // Компоненты даты (для числовых операций)
 #define MODULE_RGB_COMMIT_YEAR 2026
 #define MODULE_RGB_COMMIT_MONTH 10
-#define MODULE_RGB_COMMIT_DAY 10
-#define MODULE_RGB_COMMIT_HOUR 20
-#define MODULE_RGB_COMMIT_MINUTE 18
+#define MODULE_RGB_COMMIT_DAY 26
+#define MODULE_RGB_COMMIT_HOUR 7
+#define MODULE_RGB_COMMIT_MINUTE 51
 
 // Полная дата в формате YYYY-MM-DD HH:MM (для отладки)
-#define MODULE_RGB_COMMIT_DATE "2026-10-10 20:18"
+#define MODULE_RGB_COMMIT_DATE "2026-10-26 07:51"
 
 // ============================================================
 // ИНФОРМАЦИЯ О ГЕНЕРАЦИИ
 // ============================================================
 
-#define MODULE_RGB_GENERATED_TIME "2026-10-11 01:15"
-#define MODULE_RGB_GENERATED_TIMESTAMP "20261011_011552"
+#define MODULE_RGB_GENERATED_TIME "2026-10-26 08:04"
+#define MODULE_RGB_GENERATED_TIMESTAMP "20261026_080458"
 
 #endif // MODULE_RGB_VERSION_H

@@ -27,7 +27,7 @@
     <h2 class="title" style="background: #E24040"> <span id="devicename"></span> RGB LED Control</h2>
 
     <div class="content" style="text-align: center;">
-        <table class="scan" style="width: auto; margin: 0 auto;">
+        <table class="global_table_style" style="width: auto; margin: 0 auto;">
             <tr><td style="text-align: left; padding: 8px;">
                 <b>RU:</b> Управление адресной RGB лентой. Настройки сохраняются в config_rgb.json.<br>
                 <b>EN:</b> Addressable RGB LED strip control. Settings saved to config_rgb.json.
@@ -62,18 +62,18 @@
     </div>
 
     <div id="sectionSolid" class="content section hidden" style="text-align:center;">
-        <table class="scan" style="width:auto;margin:0 auto;"><tr><th>Solid Color</th></tr>
+        <table class="global_table_style" style="width:auto;margin:0 auto;"><tr><th>Solid Color</th></tr>
         <tr><td><input type="color" id="solidColor" value="#ff0000" onchange="applySolidNow(this.value)"></td></tr></table>
     </div>
 
     <div id="sectionGradient" class="content section hidden" style="text-align:center;">
-        <table class="scan" style="width:auto;margin:0 auto;"><tr><th colspan="2">Gradient</th></tr>
+        <table class="global_table_style" style="width:auto;margin:0 auto;"><tr><th colspan="2">Gradient</th></tr>
         <tr><td class="label">Start:</td><td><input type="color" id="gradStartColor" value="#ff0000" onchange="applyGradientNow()"></td></tr>
         <tr><td class="label">End:</td><td><input type="color" id="gradEndColor" value="#0000ff" onchange="applyGradientNow()"></td></tr></table>
     </div>
 
     <div id="sectionIndividual" class="content section hidden" style="text-align:center;">
-        <table class="scan" style="width:auto;margin:0 auto;"><tr><th>Individual LEDs (10x10 grid)</th></tr></table>
+        <table class="global_table_style" style="width:auto;margin:0 auto;"><tr><th>Individual LEDs (10x10 grid)</th></tr></table>
         <div class="led-grid" id="ledGrid"></div>
         <div style="margin-top:8px;">
             <button class="button-prog" onclick="saveIndividual()">Save all colors</button>
@@ -82,7 +82,7 @@
     </div>
 
     <div id="sectionEqualizer" class="content section hidden" style="text-align:center;">
-        <table class="scan" style="width:auto;margin:0 auto;"><tr><th colspan="2">Equalizer</th></tr>
+        <table class="global_table_style" style="width:auto;margin:0 auto;"><tr><th colspan="2">Equalizer</th></tr>
         <tr><td class="label">Bands:</td><td><input type="number" id="eqBands" min="1" max="50" value="10" style="width:120px;"></td></tr>
         <tr><td class="label">LEDs per band:</td><td><input type="number" id="eqLedsPerBand" min="1" max="50" value="10" style="width:120px;"></td></tr>
         <tr><td colspan="2" style="text-align:center; padding:8px;">
