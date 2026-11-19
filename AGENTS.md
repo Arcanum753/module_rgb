@@ -44,8 +44,9 @@ equalizer, яркость, анимационный таймер, отложен
 
 ## Слоистая структура
 
-Из `../../LAYERS.md`: `module_rgb` — WS2812 (NeoPixelBus): эффекты, анимация; сейчас
-`strRgbConfig`, `NeoPixelBusType`; выделить `_types.h`, `_engine.cpp`. Разбор/формат цвета —
+Из `../../LAYERS.md`: `module_rgb` — WS2812 (NeoPixelBus): эффекты, анимация. Слои выделены:
+`module_rgb_types.h` (define'ы, `strRgbConfig`, `NeoPixelBusType`), `module_rgb.cpp`
+(шаблонный блок), `module_rgb_engine.cpp` (эффекты/анимация). Разбор/формат цвета —
 общий `ns_core_json` (`core_json/common_module.*`).
 
 ## Ограничения и известные проблемы
